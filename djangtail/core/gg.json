@@ -1,0 +1,59 @@
+def payment(request):
+    total_amount = 2000  # request.session.get('total_amount')
+    try:
+        api_key = settings.FEDAPAY_SECRET_KEY
+        base_url = "https://sandbox-api.fedapay.com/v1"
+    
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        }
+
+        payload = {
+            "description": "Paiement d'une commande",
+            "amount": int(total_amount),
+            "currency": {
+                "iso": "XOF"
+            },
+            "callback_url": request.build_absolute_uri('/payment/callback/'),
+            "customer": {
+                "firstname": request.user.username,
+                "email": request.user.email,
+            }
+        }
+
+        # Création de la transaction
+        response = requests.post(
+            f"{base_url}/transactions",
+            headers=headers,
+            json=payload
+        )
+
+        print(f"Status de création: {response.status_code}")
+
+        if response.status_code == 200 or response.status_code == 201:
+            transaction_data = response.json()
+            
+            # ✅ Récupérer directement le payment_url depuis la réponse
+            payment_url = transaction_data['v1/transaction']['payment_url']
+            transaction_id = transaction_data['v1/transaction']['id']
+            
+            print(f"Transaction créée avec ID: {transaction_id}")
+            print(f"URL de paiement: {payment_url}")
+            
+            # ✅ Redirection directe vers le lien de paiement
+            return redirect(payment_url)
+        else:
+            print(f"Erreur lors de la création de la transaction : {response.text}")
+            return redirect('cart')
+
+    except KeyError as e:
+        print(f"Clé manquante dans la réponse: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return redirect('cart')
+    except Exception as e:
+        print(f"Erreur : {str(e)}")
+        import traceback
+        traceback.print_exc()
+        return redirect('cart')

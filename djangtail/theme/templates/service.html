@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="service" class="justify-center items-center">
+<div>
+    <div class="overflow-hidden w-full">
+        <div class="relative w-full  h-64 md:h-96 mb-6 overflow-hidden rounded-lg shadow-xl">
+        <div class="relative w-full h-64 md:h-96 mb-6 overflow-hidden rounded-lg shadow-xl">
+        <div class="carousel-container h-full">
+            {% for image in service_images %}
+                <img src="{{image.image.url}}" alt="{{service.name}}" class="carousel-image absolute w-full h-full object-cover transition-opacity duration-700" style="{% if not forloop.first %}opacity: 0;{% endif %}">
+            {% endfor %}
+        </div>
+    </div>
+    </div>
+    </div>
+    <div class="overflow-hidden">
+                <div class="relative  md:my-1 p-6 flex flex-col items-center justify-center text-center">
+                <div class="mb-4 animate-bounce">
+                <i class="{{service.icon}} text-5xl text-Rougebrillant"></i>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-Blue to-Rougebrillant mb-4">
+                {{service.name}}
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-2xl">
+                Découvrez nos services premium conçus pour vous
+                </p>
+                </div>
+                </div>
+    <div class="bg-white text-black flex items-center justify-center">
+    <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-12">
+
+        <div class="bg-darkblue text-white p-8 rounded-2xl shadow-2xl">
+            
+            <div class="flex justify-center mb-6">
+                <i class="{{service.icon}} animate-pulse font-bold text-5xl"></i>
+            </div>
+
+            <h1 class="text-3xl font-bold text-center">{{ service.name }}</h1>
+
+            <p class="text-gray-300 text-center mt-3">
+                {{ service.description }}
+            </p>
+
+            <div class="mt-6 text-center">
+                <p class="text-lg font-semibold">
+                    Frais de Demande : 
+                    <span class="text-red-500 font-bold">0 FCFA</span>
+                </p>
+            </div>
+
+            <div class="flex flex-col">
+                <h3 class="text-lg font-semibold">Informations :</h3>
+                <ul class="list-disc list-inside">
+                    <li>Nous vous proposons un service de qualité</li>
+                    <li>Nettoyage approfondi</li>
+                    <li>Plus de détails disponibles sur demande</li>
+                </ul>
+                <h4> contactez nous tout de suite via whatsapp <span class="text-white ml-2 p-1 font-bold rounded-lg bg-Green"><i>
+                    <a href="https://wa.me/1234567890" target="_blank">Discutez <i class="fab fa-whatsapp"></i></a>
+                </i></span></h4>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-white to-gray-100 p-8 rounded-2xl shadow-xl">
+            <h2 class="text-2xl font-bold text-center text-black mb-4">
+                Soumettre une demande
+            </h2>
+
+            <form action="{% url "send_email" %}" method="POST" class="space-y-5">
+                {% csrf_token %}
+
+                <div>
+                    <label class="block font-semibold mb-1">Nom complet</label>
+                    <input type="text" name="name" class="w-full p-3 border-2 border-black rounded-lg focus:ring-2 focus:ring-red-500">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">E-mail</label>
+                    <input type="email" name="mail" class="w-full p-3 border-2 border-black rounded-lg focus:ring-2 focus:ring-red-500">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">Message</label>
+                    <textarea rows="4" name="message" class="w-full text-left p-2 border-2 border-black rounded-lg focus:ring-2 focus:ring-red-500">Je veux souscrire au {{service.name}}
+                    </textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg transition">
+                    Envoyer la demande
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const images = document.querySelectorAll('.carousel-image');
+        if (images.length <= 1) return;
+        
+        let currentIndex = 0;
+        
+        function showNextImage() {
+            images[currentIndex].style.opacity = '0';
+            currentIndex = (currentIndex + 1) % images.length;
+            images[currentIndex].style.opacity = '1';
+        }
+        
+        setInterval(showNextImage, 3000);
+    });
+</script>
+{% endblock %}

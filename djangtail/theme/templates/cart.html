@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load unicorn %}
+
+{% block content %}
+
+{% unicorn 'cart' user=request.user.id %}
+
+{% endblock content %}

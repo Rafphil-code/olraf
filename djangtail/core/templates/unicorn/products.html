@@ -1,0 +1,92 @@
+ <div class="container mt-2 mx-auto md:p-0 sm:p-6">
+                
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 transition-transform duration-300">
+    {% for product in products|slice:":visible_count" %}
+        {% if forloop.counter <= visible_count %}
+        
+            <div unicorn:click="show_modal({{product.id}})" class="cursor-pointer bg-white flex flex-col space-y-3 justify-center items-center transform transition-all transition-y-2 duration-300 shadow-lg hover:shadow-2xl rounded-md py-4">
+                <div class="relative h-64 md:h-64 w-full rounded-xl overflow-hidden flex items-center justify-center bg-gray-200">
+                    <img src="{{ product.image_url.url }}" class="w-full h-full object-contain"/>
+                </div>
+                <div class="text-left">
+                    <h3 class="block  text-darkblue rounded-md mt-2 font-semibold">{{ product.name }}</h3>
+                <p class="text-red-600 font-bold">{{ product.price }} FCFA</p>
+                </div>
+                <div class="flex space-x-2">
+                    <a href="{% url 'add_to_cart' product.id %}" class="w bg-Rougebrillant p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-lg sm:text-md">Ajouter <i class="fas fa-shopping-cart"></i></a>
+                    
+                </div>               
+            </div>
+        
+        {% endif %}
+    {% endfor %}
+    </div>
+
+    {% if visible_count < products|length %}
+
+        <div class="text-center mt-6">
+            <button unicorn:click="go_to_product" class="px-6 py-3 bg-darkblue transition-all duration-300  text-white font-semibold rounded-lg hover:bg-red-500">
+            Tous
+            </button>
+            <button unicorn:click="load_more" class="px-6 py-3 bg-darkblue transition-all duartion-300 text-white font-semibold rounded-lg hover:bg-red-500">
+            Voir <i class="fas fa-plus"></i> 
+            </button>
+        </div>
+    {% else %}
+        <div class="text-center mt-6">
+            <button unicorn:click="go_to_product" class="px-6 py-3 bg-darkblue transition-all duration-300  text-white font-semibold rounded-lg hover:bg-red-500">
+            Tous
+            </button>
+            <button unicorn:click="load_less" class="px-6 py-3 bg-darkblue transition-all duartion-300 text-white font-semibold rounded-lg hover:bg-red-500">
+            Voir <i class="fas fa-minus"></i> 
+            </button>
+        </div>
+
+    {% endif %}
+
+
+    
+    {% if display_modal %}
+    
+    <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
+        <div class="modal-box w-full max-w-2xl mx-auto min-w-2xl p-6 space-y-4">
+            <form method="dialog">
+            <button unicorn:click="close_modal" class="btn btn-sm btn-circle btn-ghost text-2xl absolute right-2 top-2">✕</button>
+            </form>
+            
+            {% if slides|length > 0 %}
+            <div class="relative w-full overflow-hidden rounded-lg">
+
+                <div class="flex transition-transform duration-500"
+                    style="transform: translateX(-{{ index }}00%);">
+
+                    {% for img in slides %}
+                    <div class="relative h-64 md:h-64 w-full overflow-hidden flex-shrink-0 flex items-center justify-center">
+                        <img src="/media/{{ img.image }}" class="w-full h-full md:h-full  object-contain rounded-lg">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button unicorn:click="prev"
+                    class="absolute left-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-2 rounded-full">‹</button>
+
+                <button unicorn:click="next"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-2 rounded-full">›</button>
+            </div>
+            {% endif %}
+
+
+            <h3 class="text-lg font-bold">{{modal_product.name}}!</h3>
+            <h3 class="text-darkblue rounded-md mt-2 font-semibold">{{ modal_product.description }}</h3>
+            <p class="text-Green font-semibold">{{ modal_product.price }} FCFA</p>
+            <div class="justify-center flex space-x-2">
+                    <a href="{% url 'add_to_cart' modal_product_id %}" class="w bg-Rougebrillant p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-md sm:text-md">Ajouter <i class="fas fa-shopping-cart"></i></a>
+                    <a href="" class="w bg-black p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-md sm:text-md">Voir <i class="fas fa-plus"></i></a> 
+            </div> 
+        </div>
+    </div>
+
+    
+    {% endif %}
+
+</div>

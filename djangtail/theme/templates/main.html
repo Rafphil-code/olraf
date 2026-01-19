@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% load unicorn %}
+{% block content %}
+
+    <!--Hero-->
+<section id="hero" class="p-2">
+        <div class="md:mx-auto md:mt-6 flex flex-col-reverse md:flex-row 
+        justify-center items-center space-y-6 md:space-y-6
+        bg-[linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('/static/img/mine/roda_user1.jpg')] 
+        bg-cover bg-center p-2 md:p-6">
+
+            
+            <div class="flex flex-col text-white mb-2 mt-0 md:mt-0 justify-center items-center w-full md:w-2/3 p-2 md:p-6">
+
+                <div class="space-y-6">
+                    <h2 class="font-bold text-2xl text-left md:text-4xl md:text-left">
+                    L’expertise en TIC qui vous accompagne
+                </h2>
+                <div class="flex md:flex-col flex-row space-x-4">
+                    <a href="{% url 'products' %}" class="md:hidden px-4 py-2 rounded-lg text-center text-bold text-white bg-Rougebrillant">Boutique</a>
+                    <a href=" {% url 'services' %} " class="md:hidden px-4 py-2 rounded-lg text-center text-bold text-white bg-Rougebrillant">Travaux</a>
+                </div>
+                <p class="max-w-sm text-left hidden md:block">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut mollitia dolore eaque magni doloribus expedita officia et. Consequuntur, unde corrupti.
+                </p>
+
+                <!--une liste-->
+                <ul class="mb-8 space-y-2 text-2xl hidden md:block">
+                    <li class="flex items-center gap-x-5 max-lg:gap-x-2.5 animate-fade-up" data-wow-delay="1.5s">
+                        <svg class="text-primary w-5 h-5" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9" cy="9" r="6" fill="currentColor"></circle>
+                            <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"></circle>
+                        </svg>
+                        <span class="">Avoir la qualité à moindre coût</span>
+                    </li>
+                    <li class="flex items-center gap-x-5 max-lg:gap-x-2.5 animate-fade-up" data-wow-delay="1.5s">
+                        <svg class="text-primary w-5 h-5" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9" cy="9" r="6" fill="currentColor"></circle>
+                            <circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-opacity="0.3" stroke-width="3"></circle>
+                        </svg>
+                        <span class="">Le meilleur service en bref délai</span>
+                    </li>
+                </ul>
+
+                <div class="flex space-x-6">
+                    <a href=" {% url 'products' %} " class="hidden md:block rounded-lg bg-gradient-to-r from-red-600 transition-all duration-200 hover:from-red-600 to-red-700  text-white px-6 py-3 font-bold">Acheter</a>
+                    <a href=" {% url 'services' %} " class="hidden md:block rounded-lg bg-gradient-to-r from-red-600 transition-all duration-200 hover:from-red-600 to-red-700  text-white px-6 py-3 font-bold">Demande Devis</a>
+                </div>
+                </div>
+            </div>
+            <div class="md:w-1/3 relative md:space-y-0 group   flex justify-center">
+                
+                
+            
+            </div>
+    </section>
+
+
+    <!--Section service-->
+<section id="services">
+        <div class="container bg-gray-50 py-6 mx-auto md:mt-2">
+            <h2 class="text-center text-lg text-bg-Rougebrillant sm:text-2xl m-6 font-semibold uppercase ">
+                Services Pro
+            </h2>
+            <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t-2 border-gray-200"></div>
+            </div>
+            <div class="relative flex justify-center">
+            <span class="bg-gradient-to-br from-gray-50 to-gray-100 px-6 py-2 text-sm font-semibold text-gray-600 rounded-full shadow">
+            Nos Service en Vogue
+            </span>
+            </div>
+            </div>
+        
+            {% unicorn 'services' %}
+        </div>
+</section>
+
+    
+<section id="organisation" class="">
+    <div class="container md:p-2  md:text-2xl flex flex-col md:flex-row mt-6 mx-auto px-6 justify-center items-center">
+
+        <div class="md:w-2/3 mx-auto flex flex-col bg-gray-100 p-6 rounded-xl shadow-lg">
+            <ol class="space-y-8">
+
+                
+                <li class="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-pink-500 to-red-600 group-hover:w-full group-hover:opacity-10 transition-all duration-500 rounded-l-2xl"></div>
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-gradient-to-br from-pink-400 to-red-500 rounded-full opacity-10 group-hover:scale-150 group-hover:opacity-20 transition-all duration-500"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-5 mb-4">
+                            
+                            <div class="w-14 h-14 bg-gradient-to-br from-darkblue to-red-600 rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-md group-hover:rotate-[360deg] transition-transform duration-700 flex-shrink-0">
+                                1
+                            </div>
+                            
+                           
+                            <div class="flex items-center gap-6 flex-1">
+                                <h4 class="text-xl md:text-2xl font-bold text-gray-800">Expertise et Innovation</h4>
+                                <i class="fa fa-star h-7 text-xl text-red-500 animate-pulse"></i>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="pl-0 md:pl-19">
+                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                Nous assurons la maintenance et la réparation professionnelle de vos équipements informatiques pour garantir leur performance durable.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+                <li class="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 hover:translate-y-2 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-pink-500 to-red-600 group-hover:w-full group-hover:opacity-10 transition-all duration-500 rounded-l-2xl"></div>
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-gradient-to-br from-pink-400 to-red-500 rounded-full opacity-10 group-hover:scale-150 group-hover:opacity-20 transition-all duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-5 mb-4">
+                            
+                            <div class="w-14 h-14 bg-gradient-to-br from-Blue to-white-600 rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-md group-hover:rotate-[360deg] transition-transform duration-700 flex-shrink-0">
+                                2
+                            </div>
+                            
+                            
+                            <div class="flex items-center gap-6 flex-1">
+                                <h4 class="text-xl md:text-2xl font-bold text-gray-800">Rapidité</h4>
+                                <i class="fa fa-clock h-7 text-xl text-Blue animate-pulse"></i>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="pl-0 md:pl-19">
+                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                Nous assurons la maintenance et la réparation professionnelle de vos équipements informatiques pour garantir leur performance durable.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="group relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-500 hover:translate-y-2 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-pink-500 to-red-600 group-hover:w-full group-hover:opacity-10 transition-all duration-500 rounded-l-2xl"></div>
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-gradient-to-br from-pink-400 to-red-500 rounded-full opacity-10 group-hover:scale-150 group-hover:opacity-20 transition-all duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-5 mb-4">
+                            
+                            <div class="w-14 h-14 bg-gradient-to-br from-Green to-white rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-md group-hover:rotate-[360deg] transition-transform duration-700 flex-shrink-0">
+                                3
+                            </div>
+                            
+                            
+                            <div class="flex items-center gap-6 flex-1">
+                                <h4 class="text-xl md:text-2xl font-bold text-gray-800">Moindre Coput</h4>
+                                <i class="fa fa-euro h-7 text-xl text-Green animate-pulse"></i>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="pl-0 md:pl-19">
+                            <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                                Nous assurons la maintenance et la réparation professionnelle de vos équipements informatiques pour garantir leur performance durable.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+            </ol>
+        </div>
+
+
+        <div class="w-full h-80 mt-6 md:mb-0 md:h-[630px] border-2 border-black-500 md:w-1/3 shadow-md">
+            <img class="w-full object-cover h-full" src="static/img/organ.svg" alt="">
+        </div>
+
+    </div>
+</section>
+
+
+    <!--Carousel de Products-->
+<section id="products">
+        <div class="container bg-gray-50 items-center px-6 mx-auto space-y-3 mt-10 mb-6">
+
+            <h2 class="text-center text-lg text-bg-Rougebrillant sm:text-2xl m-6 font-semibold uppercase ">
+                Produits Du Jour
+            </h2>
+            <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t-2 border-gray-200"></div>
+            </div>
+            <div class="relative flex justify-center">
+            <span class="bg-gradient-to-br from-gray-50 to-gray-100 px-6 py-2 text-sm font-semibold text-gray-600 rounded-full shadow">
+                Nos Produits
+            </span>
+            </div>
+            </div>
+            <p class="text-center text-1xl">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolor, esse! Nam porro, veniam tempora iste culpa ex magnam nulla autem!</p>
+            </div>
+                
+            {% unicorn 'products' %}
+
+        </div>
+
+</section>
+
+    <!--Section testimonial-->
+    <section id="testimonial" class="">
+        <div class="container px-6 mx-auto mt-12 mb-6">
+            <div class="relative my-8">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t-2 border-red-500">
+
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                        <span class="bg-gradient-to-br from-gray-50 to-gray-100 px-6 py-2 text-sm font-semibold text-gray-600 rounded-full shadow">
+                        Ce que disent nos client sur nous
+                        </span>
+                    </div>
+            </div>
+            <div class=" md:space-x-6 flex flex-col md:flex-row items-center">
+                
+                <div class="md:w-1.5/3 mb-2.5">
+                    <div class="text-center space-y-6 mb-0">
+                        
+                        <h3 class="text-1xl md:text-2xl font-bold">L'organisation que nous adoptons</h3>
+                        <p class="text-gray-500 sm:text-[1rem]">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusantium obcaecati quas eum cum d cnlzbcez jkczeubcebz czecezkcbjr</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:translate-y-1">
+                        <div class="flex gap-1 mb-4">
+        
+                        </div>
+                        <blockquote class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                            "Service impeccable ! Mes équipements ont retrouvé une seconde vie. L'équipe est réactive et professionnelle."
+                        </blockquote>
+                        <div class="flex gap-4 items-center">
+                            <img src="/static/img/mine/roda_user1.jpg" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-red-200">
+                            <div>
+                            <p class="font-bold text-gray-900">Marie Dubois</p>
+                            <p class="text-sm text-red-500">Directrice IT, TechCorp</p>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:translate-y-1">
+                        <div class="flex gap-1 mb-4">
+        
+                        </div>
+                        <blockquote class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                            "Service impeccable ! Mes équipements ont retrouvé une seconde vie. L'équipe est réactive et professionnelle."
+                        </blockquote>
+                        <div class="flex gap-4 items-center">
+                            <img src="/static/img/mine/roda_user1.jpg" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-red-200">
+                            <div>
+                            <p class="font-bold text-gray-900">Marie Dubois</p>
+                            <p class="text-sm text-red-500">Directrice IT, TechCorp</p>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:translate-y-1">
+                        <div class="flex gap-1 mb-4">
+        
+                        </div>
+                        <blockquote class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+                            "Service impeccable ! Mes équipements ont retrouvé une seconde vie. L'équipe est réactive et professionnelle."
+                        </blockquote>
+                        <div class="flex gap-4 items-center">
+                            <img src="/static/img/mine/roda_user1.jpg" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-red-200">
+                            <div>
+                            <p class="font-bold text-gray-900">Marie Dubois</p>
+                            <p class="text-sm text-red-500">Directrice IT, TechCorp</p>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Contact WhatsApp -->
+                <div class="text-center border-2 border- p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold text-bg-Rougebrillant mb-4">Contactez-nous sur WhatsApp</h2>
+                    <p class="text-black mb-4">Discutez avec nous directement sur WhatsApp.</p>
+                    <a href="https://wa.me/1234567890" 
+                       class="inline-block bg-Green text-white font-bold py-2 px-6 rounded-full shadow-md hover:bg-black transition">
+                       <i class="font-bold fa-brands fa-whatsapp"></i> Envoyer un message
+                    </a>
+                    <h2 class="mt-6 text-2xl font-bold text-bg-Rougebrillant mb-4">Appelez nous directement</h2>
+                    <p class="text-black mb-4">Nous sommes immdiatement disponible pour vous répondre</p>
+                    <a class="inline-block bg-red-500 text-white font-bold py-2 px-6 rounded-full shadow-md hover:bg-black transition" href=""><i class="fa fa-phone"></i> 0159243126</a>
+                </div>
+    
+                <!-- Contact Email -->
+                <div class="text-center border-2 border- p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold text-black mb-4">Contactez-nous par Email</h2>
+                    <p class="text-black mb-4">Remplissez le formulaire ci-dessous :</p>
+                    <form class="space-y-4" method="POST" action="{% url "send_email" %}">
+                        {% csrf_token %}
+                        <input type="text" name="name" placeholder="Nom" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500">
+                        <input type="email" name="mail" placeholder="Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500">
+                        <textarea name="message" style="resize : none;" placeholder="Votre message" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"></textarea>
+                        <button type="submit" class="w-full bg-black text-white font-bold py-2 px-6 rounded-full shadow-md hover:bg-Rougebrillant transition">
+                            Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock content %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load unicorn %}
+
+{% block content %}
+
+<section class="py-6 space-y-4 min-h-screen">
+    <div class="justify-center items-center">
+        <h2 class="font-bold text-center text-2xl">Récapitulatif de votre Paiement</h2>
+    <p class="rounded-md text-2xl max-w-2xl mx-auto text-center bg-Green text-white">Merci pour votre Paiement!</p>
+    </div>
+    <div class="flex justify-center items-center">
+
+    <div class="px-4">
+        <div class="flex items-center">
+            <ul class="space-y-2 text-3xl">
+                <li class="block"><h4>Identifiant de votre transaction : </h4><span> {{payment_reference}} </span></li>
+                <li class="block"><h4>Status : </h4><span class="text-Green"> {{payment_status}} </span></li>
+            </ul>
+            
+        </div>
+    </div>
+
+    </div>
+    
+</section>
+{% endblock content %}
