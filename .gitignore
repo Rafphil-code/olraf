@@ -1,3 +1,21 @@
-djangtail/env/
+# À la racine de votre projet
+nano .gitignore
+```
+
+Ajoutez ces lignes :
+```
+# Environnements virtuels
 env/
 venv/
+djangtail/env/
+*.pyc
+__pycache__/
+*.so
+*.egg-info/
+dist/
+build/
+
+# Fichiers spécifiques
+*.log
+.env
+db.sqlite3
