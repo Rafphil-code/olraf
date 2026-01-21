@@ -35,7 +35,6 @@ LOGIN_URL = 'login'
 
 ALLOWED_HOSTS = [
                 '127.0.0.1',
-                'roda-212t.onrender.com',
                 'virtueless-hylotheistical-jaxen.ngrok-free.dev',]
 
 

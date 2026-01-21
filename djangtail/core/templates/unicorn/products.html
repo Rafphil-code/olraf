@@ -5,15 +5,19 @@
         {% if forloop.counter <= visible_count %}
         
             <div unicorn:click="show_modal({{product.id}})" class="cursor-pointer bg-white flex flex-col space-y-3 justify-center items-center transform transition-all transition-y-2 duration-300 shadow-lg hover:shadow-2xl rounded-md py-4">
-                <div class="relative h-64 md:h-64 w-full rounded-xl overflow-hidden flex items-center justify-center bg-gray-200">
-                    <img src="{{ product.image_url.url }}" class="w-full h-full object-contain"/>
+                <div class="relative h-64 md:h-64 w-full rounded-xl overflow-hidden flex items-center justify-center">
+                    <img src="{{ product.image_url.url }}" class="w-full flex h-full object-contain"/>
                 </div>
                 <div class="text-left">
-                    <h3 class="block  text-darkblue rounded-md mt-2 font-semibold">{{ product.name }}</h3>
-                <p class="text-red-600 font-bold">{{ product.price }} FCFA</p>
+                    <h3 class="block uppercase  text-darkblue rounded-md mt-2 font-semibold">{{ product.name }}</h3>
+                <div class="flex mt-2 items-center space-x-2">
+                    <p class="text-black font-bold bg-gray-200 p-2 rounded-[15px] ">{{ product.price }} FCFA</p>
+                    {% widthratio product.price 100 115 as fake_price %}
+                    <p class="text-red-400 italic line-through font-bold">{{ fake_price }} FCFA</p>
+                </div>
                 </div>
                 <div class="flex space-x-2">
-                    <a href="{% url 'add_to_cart' product.id %}" class="w bg-Rougebrillant p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-lg sm:text-md">Ajouter <i class="fas fa-shopping-cart"></i></a>
+                    <a href="{% url 'add_to_cart' product.id %}" class="rounded-[10px] w ml-[200px] bg-Rougebrillant  hover:bg-darkblue p-4 sm:p-2 text-left text-white font-semibold md:text-lg sm:text-md">Ajouter <i class="fas fa-shopping-cart"></i></a>
                     
                 </div>               
             </div>
@@ -25,19 +29,19 @@
     {% if visible_count < products|length %}
 
         <div class="text-center mt-6">
-            <button unicorn:click="go_to_product" class="px-6 py-3 bg-darkblue transition-all duration-300  text-white font-semibold rounded-lg hover:bg-red-500">
+            <button unicorn:click="go_to_product" class="px-6 py-3 bg-gray-300 text-black transition-all duration-300 font-semibold rounded-lg hover:bg-darkblue hover:text-white">
             Tous
             </button>
-            <button unicorn:click="load_more" class="px-6 py-3 bg-darkblue transition-all duartion-300 text-white font-semibold rounded-lg hover:bg-red-500">
+            <button unicorn:click="load_more" class="px-6 py-3 bg-gray-300 text-black transition-all duration-300 font-semibold rounded-lg hover:bg-darkblue hover:text-white">
             Voir <i class="fas fa-plus"></i> 
             </button>
         </div>
     {% else %}
         <div class="text-center mt-6">
-            <button unicorn:click="go_to_product" class="px-6 py-3 bg-darkblue transition-all duration-300  text-white font-semibold rounded-lg hover:bg-red-500">
+            <button unicorn:click="go_to_product" class="px-6 py-3 bg-gray-300 text-black transition-all duration-300 font-semibold rounded-lg hover:bg-darkblue hover:text-white">
             Tous
             </button>
-            <button unicorn:click="load_less" class="px-6 py-3 bg-darkblue transition-all duartion-300 text-white font-semibold rounded-lg hover:bg-red-500">
+            <button unicorn:click="load_less" class="px-6 py-3 bg-gray-300 text-black transition-all duration-300 font-semibold rounded-lg hover:bg-darkblue hover:text-white">
             Voir <i class="fas fa-minus"></i> 
             </button>
         </div>
@@ -68,17 +72,23 @@
                 </div>
 
                 <button unicorn:click="prev"
-                    class="absolute left-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-2 rounded-full">‹</button>
+                    class="absolute left-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-4 rounded-full">‹</button>
 
                 <button unicorn:click="next"
-                    class="absolute right-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-2 rounded-full">›</button>
+                    class="absolute right-3 top-1/2 -translate-y-1/2 bg-Rougebrillant text-white font-bold p-4 rounded-full">›</button>
             </div>
             {% endif %}
 
 
-            <h3 class="text-lg font-bold">{{modal_product.name}}!</h3>
+            <h3 class="text-lg font-semibold uppercase">{{modal_product.name}}</h3>
             <h3 class="text-darkblue rounded-md mt-2 font-semibold">{{ modal_product.description }}</h3>
-            <p class="text-Green font-semibold">{{ modal_product.price }} FCFA</p>
+            
+            <div class="flex mt-2 items-center space-x-2">
+                    <p class="text-black font-bold bg-gray-200 p-2 rounded-[15px]">{{ modal_product.price }} FCFA</p>
+                    {% widthratio modal_product.price 100 115 as fake_price %}
+                    <p class="text-red-600 line-through italic font-bold">{{ fake_price }} FCFA</p>
+                </div>
+
             <div class="justify-center flex space-x-2">
                     <a href="{% url 'add_to_cart' modal_product_id %}" class="w bg-Rougebrillant p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-md sm:text-md">Ajouter <i class="fas fa-shopping-cart"></i></a>
                     <a href="" class="w bg-black p-2 sm:p-2 rounded-lg text-center text-white font-semibold md:text-md sm:text-md">Voir <i class="fas fa-plus"></i></a> 

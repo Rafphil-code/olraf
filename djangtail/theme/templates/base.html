@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    
 
     <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -32,7 +32,7 @@
     <div class="flex items-center justify-between">
         <!--Logo-->
         <div class="pt-2">
-            <img class="h-[80px]" src="{% static "/img/roda.jpg" %}" alt="">
+            <img class="h-[85px] md:h-[100px]" src="{% static "/img/logo-39.jpg" %}" alt="">
         </div>
 
         <!--Les liens-->
@@ -69,17 +69,17 @@
 
     <!--Mennnu pour Android-->
     <div class="md:hidden">
-        <div id="menu" class="absolute hidden flex-col items-center py-8 mt-0 space-y-6 bg-white sm:w-auto sm:self-center left-6 right-6 drop-shadow-md z-10">
-            <a class="hover:text-red-500" href=" {% url 'index' %} ">Accueil</a>
-            <a class="hover:text-red-500" href="{% url 'products' %}">Produits</a>
-            <a class="hover:text-red-500" href=" {% url 'services' %} ">Services</a>
-            <a class="hover:text-red-500" href="#">Blog</a>
-            <a class=" hover:text-red-500" href=" {% url 'carts' %} "><i class="fas fa-shopping-cart"></i></a>
-            <a class=" hover:text-red-500" href="">Explorer</a>
+        <div id="menu" class="absolute hidden flex-col items-center py-8 mt-0 space-y-6 bg-white sm:w-auto sm:self-center left-6 right-6 drop-shadow-md z-40">
+            <a class="hover:text-Rougebrillant" href=" {% url 'index' %} ">Accueil</a>
+            <a class="hover:text-Rougebrillant" href="{% url 'products' %}">Produits</a>
+            <a class="hover:text-Rougebrillant" href=" {% url 'services' %} ">Services</a>
+            <a class="hover:text-Rougebrillant" href="#">Blog</a>
+            <a class=" hover:text-Rougebrillant" href=" {% url 'carts' %} "><i class="fas fa-shopping-cart"></i></a>
+            
             {% if user.is_authenticated %}
-            <a class=" hover:text-red-500" href="{% url 'logout' %}">Déconnexion</a>
+            <a class=" hover:text-Rougebrillant" href="{% url 'logout' %}">Déconnexion</a>
             {% else %}
-            <a class=" hover:text-red-500" href="{% url 'login' %}">Connexion</a>
+            <a class=" hover:text-Rougebrillant" href="{% url 'login' %}">Connexion</a>
             {% endif %}
             
         </div>
@@ -110,22 +110,22 @@
 
 <!--Footer-->
 <section id="pied">
-    <footer class="bg-black text-white py-6 mt-6">
+    <footer class="bg-white py-6 mt-6">
         <div class="container mx-auto text-center">
-            <p class="text-lg font-semibold text-red-500">RODA SARL</p>
-            <p class="text-sm mt-2">&copy; 2025 Tous droits réservés.</p>
+            <p class="text-lg font-semibold text-Rougebrillant">OLRAF SARL</p>
+            <p class="text-sm mt-2">&copy; 2026 Tous droits réservés.</p>
             
             <div class="flex justify-center space-x-6 mt-4">
-                <a href="#" class="text-red-500 hover:text-white text-xl" aria-label="Facebook">
+                <a href="#" class="text-Rougebrillant hover:text-white text-xl" aria-label="Facebook">
                     <i class="fab fa-facebook"></i>
                 </a>
-                <a href="#" class="text-red-500 hover:text-white text-xl" aria-label="Twitter">
+                <a href="#" class="text-Rougebrillant hover:text-white text-xl" aria-label="Twitter">
                     <i class="fab fa-twitter"></i>
                 </a>
-                <a href="#" class="text-red-500 hover:text-white text-xl" aria-label="Instagram">
+                <a href="#" class="text-Rougebrillant hover:text-white text-xl" aria-label="Instagram">
                     <i class="fab fa-instagram"></i>
                 </a>
-                <a href="#" class="text-red-500 hover:text-white text-xl" aria-label="LinkedIn">
+                <a href="#" class="text-Rougebrillant hover:text-white text-xl" aria-label="LinkedIn">
                     <i class="fab fa-linkedin"></i>
                 </a>
             </div>
@@ -155,4 +155,30 @@
         bar3.classList.toggle('-translate-y-2'); 
         bar3.classList.toggle('-rotate-45');     
     });
+
+    const current = document.getElementById('hero-current');
+    const next = document.getElementById('hero-next');
+    const heroImages = [
+        '/static/img/mine/roda_user1.jpg',
+        '/static/img/logo-39.jpg',
+        '/static/img/logo-39.jpg'
+    ];
+    let index = 0;
+    current.style.backgroundImage = `url('${heroImages[0]}')`;
+
+    setInterval(()=> {
+        const nextIndex = (index+1)% heroImages.length;
+        next.style.backgroundImage = `url('${heroImages[nextIndex]}')`;
+        next.classList.remove('opacity-0');
+        
+        setTimeout(() => {
+            current.style.backgroundImage = next.style.backgroundImage;
+            next.classList.add('opacity-0');
+            index = nextIndex;
+        }, 1000)
+    }, 3000);
+
+    
+    
+    
 </script>

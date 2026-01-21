@@ -21,5 +21,8 @@ class ServicesView(UnicornView):
         self.visible_count -= 3
         self.mount()
     
+    def go_to_services(self):
+        return redirect(reverse("services"))
+
     def go_to_service(self, service_id):
         return redirect(reverse("get_service_filtered", args=[service_id]))
